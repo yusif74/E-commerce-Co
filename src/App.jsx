@@ -17,7 +17,7 @@ function App() {
     {path:'Register'  ,element :<Register/> },
     {path:'Login'  ,element :<Login/> },
     {path:'*'  ,element :<Notfound/> },
-  ])
+  ],{ basename: import.meta.env.BASE_URL })
 
 
 
