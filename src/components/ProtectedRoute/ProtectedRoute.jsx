@@ -1,8 +1,8 @@
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/auth-context";
 
-// Internal pages (Home, Product) only open with a token. Anyone else is
-// sent to Login, remembering where they were headed.
+// The Products page only opens with a token (Home stays public). Anyone
+// else is sent to Login, remembering where they were headed.
 export function ProtectedRoute({ children }) {
   const { token } = useAuth();
   const location = useLocation();

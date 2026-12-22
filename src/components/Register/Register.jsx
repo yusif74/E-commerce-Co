@@ -4,23 +4,20 @@ import { Link, useNavigate } from 'react-router-dom'
 import * as Yup from 'yup'
 import styles from './Register.module.css'
 import { useState } from 'react';
-import { useAuth } from '../../context/auth-context';
 
 export default function Register() {
   let navigate = useNavigate()
-  const { login } = useAuth()
   let [apiError , setError] = useState('')
 
   async function handleRegister(formsData) {
     setError('')
     try {
       const response = await axios.post('https://ecommerce.routemisr.com/api/v1/auth/signup', formsData)
-      if (response.data.message == 'success' && response.data.token) {
-        // The API returns a token on signup, so sign the user straight in.
-        login(response.data.token, response.data.user?.name || formsData.name)
-        navigate('/', { replace: true })
-      } else if (response.data.message == 'success') {
-        navigate('/Login')
+      if (response.data.message == 'success') {
+        // Account created: always go to Login and let the user sign in
+        // themselves. Even if the API returns a token here, we do not
+        // store it or sign the user in automatically.
+        navigate('/Login', { replace: true, state: { registered: true } })
       } else {
         setError('Registration failed. Please try again.')
       }

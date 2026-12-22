@@ -12,6 +12,8 @@ function Login() {
   let location = useLocation()
   const { login } = useAuth()
   let [Err , setError] = useState('')
+  // Shown once, right after a successful Register sends the user here.
+  const justRegistered = Boolean(location.state?.registered)
 
   // Go back to the internal page the user originally wanted, if any.
   const from = location.state?.from
@@ -57,6 +59,7 @@ function Login() {
           <div className="row justify-content-center">
             <div className="col-12 col-md-10 col-lg-6 col-xl-5">
               { Err? <div className='text-danger bg-danger-subtle p-3 rounded-2 mb-3'>{Err}</div> : null }
+              { !Err && justRegistered ? <div className='text-success bg-success-subtle p-3 rounded-2 mb-3'>Account created successfully. Please login.</div> : null }
               <form className={styles.card} onSubmit={formik.handleSubmit} >
                 <h2  className={styles.title}>Welcome Back</h2>
                 <p className={styles.subtitle}>Login to your E Co account</p>

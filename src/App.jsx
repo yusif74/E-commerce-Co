@@ -11,13 +11,15 @@ import { GuestRoute, ProtectedRoute } from './components/ProtectedRoute/Protecte
 function App() {
 
   let pathes = createBrowserRouter([
-    {path:"" , element:(
-      <ProtectedRoute>
-        <Layout/>
-      </ProtectedRoute>
-    ) , children:[
+    {path:"" , element:<Layout/> , children:[
+      // Home is public: anyone can open it, signed in or not.
       {index:true ,element :<Home/>},
-      {path:'Product'  ,element :<Product/> },
+      // Products stay locked behind a token.
+      {path:'Product'  ,element :(
+        <ProtectedRoute>
+          <Product/>
+        </ProtectedRoute>
+      ) },
     ] },
     {path:'Register'  ,element :(
       <GuestRoute>

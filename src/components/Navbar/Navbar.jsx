@@ -54,8 +54,13 @@ function Navbar() {
           {token ? (
             <>
               <li className={styles.userItem}>
-                <span className={styles.userName} title={userName}>
-                  {userName || "My Account"}
+                <span className={styles.greeting} title={userName ? `Hello, ${userName}` : "Hello"}>
+                  <span className={styles.avatar} aria-hidden="true">
+                    {(userName || "?").trim().charAt(0).toUpperCase()}
+                  </span>
+                  <span className={styles.greetingText}>
+                    Hello, <strong>{userName || "there"}</strong>
+                  </span>
                 </span>
               </li>
               <li>

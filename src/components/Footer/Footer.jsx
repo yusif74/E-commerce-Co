@@ -24,8 +24,8 @@ function Footer() {
             <Link to="Product">Products</Link>
             {token ? (
               <>
-                <span className={styles.userName} title={userName}>
-                  {userName || "My Account"}
+                <span className={styles.userName} title={userName ? `Hello, ${userName}` : "Hello"}>
+                  Hello, {userName || "there"}
                 </span>
                 <button type="button" className={styles.logoutBtn} onClick={handleLogout}>
                   Logout
