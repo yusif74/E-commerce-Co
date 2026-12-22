@@ -1,66 +1,73 @@
 .footer {
   background: linear-gradient(90deg, #0b2a6f, #1d4ed8);
   color: #dbeafe;
-  margin-top: 60px;
+  margin-top: 48px;
 }
 
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 20px 20px;
+  padding: 18px 20px 14px;
 }
 
 .top {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
 }
 
 .logo {
-  font-size: 28px;
+  font-size: 20px;
   font-weight: 800;
+  letter-spacing: 1px;
   color: #fff;
   text-decoration: none;
 }
 
 .logo span {
   background: #3b82f6;
-  padding: 2px 8px;
+  padding: 1px 7px;
   border-radius: 6px;
+  margin-left: 3px;
 }
 
-.brand p {
-  margin-top: 12px;
-  max-width: 320px;
-  line-height: 1.6;
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
 }
 
-.top h3 {
-  color: #fff;
-  margin: 0 0 14px;
-}
-
-.top a {
-  display: block;
+.links a {
   color: #dbeafe;
+  font-size: 14px;
   text-decoration: none;
-  margin-bottom: 10px;
+  transition: color 0.3s;
 }
 
-.top a:hover {
+.links a:hover {
   color: #fff;
 }
 
 .copyright {
-  margin-top: 30px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
   text-align: center;
+  font-size: 12.5px;
+  color: #bfdbfe;
 }
 
 /* Responsive */
-@media (max-width: 768px) {
+@media (max-width: 576px) {
   .top {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .links {
+    justify-content: center;
   }
 }
