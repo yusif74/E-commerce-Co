@@ -1,4 +1,5 @@
-import { Link ,useNavigate } from "react-router-dom";
+import { Link ,useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/auth-context";
 import styles from "./Login.module.css";
 import { useFormik } from "formik";
 import axios from 'axios'
@@ -8,23 +9,30 @@ import { useState } from 'react';
 function Login() {
 
   let navigate = useNavigate()
+  let location = useLocation()
+  const { login } = useAuth()
   let [Err , setError] = useState('')
+
+  // Go back to the internal page the user originally wanted, if any.
+  const from = location.state?.from
+  const destination =
+    from?.pathname && from.pathname !== '/Login' && from.pathname !== '/Register'
+      ? `${from.pathname}${from.search || ''}`
+      : '/'
+
  async function handleLogin(data){
-    console.log("Login")
-    console.log(data)
-
-    await axios.post('https://ecommerce.routemisr.com/api/v1/auth/signin', data )
-    .then((response)=>{
-      console.log(response)
-      if(response.data.message  == 'success' ){
-        navigate('/')
+    setError('')
+    try {
+      const response = await axios.post('https://ecommerce.routemisr.com/api/v1/auth/signin', data)
+      if (response.data.message == 'success' && response.data.token) {
+        login(response.data.token, response.data.user?.name)
+        navigate(destination, { replace: true })
+      } else {
+        setError('Login failed. Please try again.')
       }
-    })
-    .catch((error)=>{
-      setError(error.response.data.message)
-
-    })
-    
+    } catch (error) {
+      setError(error.response?.data?.message || 'Something went wrong. Please try again.')
+    }
   }
 
 
@@ -98,17 +106,11 @@ function Login() {
                 <button
                   type="submit"
                   className={`btn text-white w-100 ${styles.button}`}
+                  disabled={formik.isSubmitting}
                 >
-                  Login
+                  {formik.isSubmitting ? 'Logging in...' : 'Login'}
                 </button>
 
-                {/* Back button */}
-                <Link
-                  to="/"
-                  className={`btn text-white w-100 mt-3 ${styles.button}`}
-                >
-                  Back to Home
-                </Link>
 
                 {/* Register link */}
                 <p className="text-center mt-3 mb-0">

@@ -43,6 +43,7 @@
 .links {
   list-style: none;
   display: flex;
+  align-items: center;
   gap: 30px;
   margin: 0;
   padding: 0;
@@ -132,5 +133,57 @@
 
   .links a.active {
     background: var(--blue-700);
+  }
+}
+/* Signed-in user */
+.userItem {
+  display: flex;
+  align-items: center;
+}
+
+.userName {
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+  max-width: 160px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logoutBtn {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 20px;
+  color: var(--blue-100);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 5px 16px;
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s, background 0.3s;
+}
+
+.logoutBtn:hover {
+  color: var(--white);
+  border-color: var(--white);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 768px) {
+  .links.open {
+    max-height: 340px;
+  }
+
+  .userItem {
+    justify-content: center;
+    padding: 14px 16px 4px;
+  }
+
+  .userName {
+    max-width: 80vw;
+  }
+
+  .logoutBtn {
+    margin: 8px 0 14px;
   }
 }

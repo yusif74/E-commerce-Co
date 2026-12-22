@@ -1,11 +1,20 @@
 import { useState } from "react";
-import { NavLink, Link } from "react-router-dom";
+import { NavLink, Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/auth-context";
 import styles from "./Navbar.module.css";
 
 function Navbar() {
   const [open, setOpen] = useState(false);
+  const { token, userName, logout } = useAuth();
+  const navigate = useNavigate();
 
   const closeMenu = () => setOpen(false);
+
+  const handleLogout = () => {
+    logout();
+    closeMenu();
+    navigate("/Login", { replace: true });
+  };
 
   // NavLink بيدّينا isActive، ونستخدمها نحط كلاس active
   const getLinkClass = ({ isActive }) => (isActive ? styles.active : "");
@@ -42,16 +51,33 @@ function Navbar() {
               Products
             </NavLink>
           </li>
-          <li>
-            <NavLink to="Login" className={getLinkClass} onClick={closeMenu}>
-              Login
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to="Register" className={getLinkClass} onClick={closeMenu}>
-              Register
-            </NavLink>
-          </li>
+          {token ? (
+            <>
+              <li className={styles.userItem}>
+                <span className={styles.userName} title={userName}>
+                  {userName || "My Account"}
+                </span>
+              </li>
+              <li>
+                <button type="button" className={styles.logoutBtn} onClick={handleLogout}>
+                  Logout
+                </button>
+              </li>
+            </>
+          ) : (
+            <>
+              <li>
+                <NavLink to="Login" className={getLinkClass} onClick={closeMenu}>
+                  Login
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="Register" className={getLinkClass} onClick={closeMenu}>
+                  Register
+                </NavLink>
+              </li>
+            </>
+          )}
         </ul>
       </div>
     </nav>

@@ -1,7 +1,16 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/auth-context";
 import styles from "./Footer.module.css";
 
 function Footer() {
+  const { token, userName, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/Login", { replace: true });
+  };
+
   return (
     <footer className={styles.footer}>
       <div className={styles.container}>
@@ -13,8 +22,21 @@ function Footer() {
           <nav className={styles.links}>
             <Link to="">Home</Link>
             <Link to="Product">Products</Link>
-            <Link to="Login">Login</Link>
-            <Link to="Register">Register</Link>
+            {token ? (
+              <>
+                <span className={styles.userName} title={userName}>
+                  {userName || "My Account"}
+                </span>
+                <button type="button" className={styles.logoutBtn} onClick={handleLogout}>
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <Link to="Login">Login</Link>
+                <Link to="Register">Register</Link>
+              </>
+            )}
           </nav>
         </div>
 

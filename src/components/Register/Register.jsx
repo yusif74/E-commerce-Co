@@ -4,24 +4,29 @@ import { Link, useNavigate } from 'react-router-dom'
 import * as Yup from 'yup'
 import styles from './Register.module.css'
 import { useState } from 'react';
+import { useAuth } from '../../context/auth-context';
 
 export default function Register() {
   let navigate = useNavigate()
+  const { login } = useAuth()
   let [apiError , setError] = useState('')
 
   async function handleRegister(formsData) {
-    console.log('register', formsData);
-    await axios.post('https://ecommerce.routemisr.com/api/v1/auth/signup', formsData)
-    .then( (response)=>{
-      console.log('success' , response)
-      if (response.data.message == 'success') {
+    setError('')
+    try {
+      const response = await axios.post('https://ecommerce.routemisr.com/api/v1/auth/signup', formsData)
+      if (response.data.message == 'success' && response.data.token) {
+        // The API returns a token on signup, so sign the user straight in.
+        login(response.data.token, response.data.user?.name || formsData.name)
+        navigate('/', { replace: true })
+      } else if (response.data.message == 'success') {
         navigate('/Login')
+      } else {
+        setError('Registration failed. Please try again.')
       }
-    } )
-    .catch( (error)=>{
-      console.log('error' , error.response.data.message)
-      setError(error.response.data.message)
-    })
+    } catch (error) {
+      setError(error.response?.data?.message || 'Something went wrong. Please try again.')
+    }
   }
 
   let validation = Yup.object({
@@ -158,14 +163,14 @@ export default function Register() {
                   ) : null}
                 </div>
 
-                <button type="submit" className={`btn text-white w-100 ${styles.button}`}  >
-                  Register
+                <button
+                  type="submit"
+                  className={`btn text-white w-100 ${styles.button}`}
+                  disabled={formik.isSubmitting}
+                >
+                  {formik.isSubmitting ? 'Creating account...' : 'Register'}
                 </button>
 
-                {/* Back button */}
-                <Link to="/" className={`btn w-100  text-white mt-3 ${styles.button}`}>
-                  Back to Home
-                </Link>
 
                 {/* Login link */}
                 <p className="text-center mt-3 mb-0">
