@@ -1,0 +1,136 @@
+.navbar {
+  --blue-900: #0b2a6f;
+  --blue-700: #1d4ed8;
+  --blue-500: #3b82f6;
+  --blue-100: #dbeafe;
+  --white: #ffffff;
+
+  background: linear-gradient(90deg, var(--blue-900), var(--blue-700));
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(11, 42, 111, 0.3);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+.logo {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--blue-100);
+  background: var(--blue-500);
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-left: 4px;
+}
+
+/* Links (desktop) */
+.links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.links a {
+  color: var(--blue-100);
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 500;
+  padding: 8px 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.links a:hover {
+  color: var(--white);
+  border-color: var(--blue-500);
+}
+
+.links a.active {
+  color: var(--white);
+  border-color: var(--white);
+}
+
+/* Hamburger (hidden on desktop) */
+.toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.toggle span {
+  width: 26px;
+  height: 3px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.toggle.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+.toggle.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .toggle {
+    display: flex;
+  }
+
+  .links {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    background: var(--blue-900);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .links.open {
+    max-height: 300px;
+  }
+
+  .links li {
+    text-align: center;
+  }
+
+  .links a {
+    display: block;
+    padding: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .links a.active {
+    background: var(--blue-700);
+  }
+}
